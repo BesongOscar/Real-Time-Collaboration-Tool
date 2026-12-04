@@ -1,20 +1,20 @@
 # Sprint 1 — Authentication Walking Skeleton
 
-| Field         | Value                                                            |
-| ------------- | ---------------------------------------------------------------- |
-| Status        | In progress — code complete; pre-merge close-out draft           |
-| Sprint dates  | 10 Nov 2026 – 4 Dec 2026                                         |
-| Report date   | 4 Dec 2026                                                       |
-| Effort budget | 22 hrs (see `Decisions.md` #13)                                  |
-| Branch        | `sprint-1` → `main`                                              |
-| Merge         | Not merged yet — PR pending                                      |
-| Commit range  | `405d56c..sprint-1` (code commit `67cc758`; docs commit follows) |
-| Owner         | Besong Oscar                                                     |
-| Theme         | Authentication walking skeleton                                  |
+| Field         | Value                                                                                         |
+| ------------- | --------------------------------------------------------------------------------------------- |
+| Status        | Completed                                                                                     |
+| Sprint dates  | 10 Nov 2026 – 4 Dec 2026                                                                      |
+| Report date   | 4 Dec 2026                                                                                    |
+| Effort budget | 22 hrs (see `Decisions.md` #13)                                                               |
+| Branch        | `sprint-1` → `main`                                                                           |
+| Merge         | [PR #2](https://github.com/BesongOscar/Real-Time-Collaboration-Tool/pull/2), commit `dc88a12` |
+| Commit range  | `405d56c..dc88a12`                                                                            |
+| Owner         | Besong Oscar                                                                                  |
+| Theme         | Authentication walking skeleton                                                               |
 
-> This report was prepared alongside the commit so the branch is ready to push and
-> open a PR. Flip `Status` to **Completed**, add the PR number and merge SHA, and
-> update the index in [`README.md`](README.md) once CI is green and the PR merges.
+> Merged as PR [#2](https://github.com/BesongOscar/Real-Time-Collaboration-Tool/pull/2)
+> after CI run [47242674724](https://github.com/BesongOscar/Real-Time-Collaboration-Tool/actions/runs/47242674724)
+> passed, including e2e against Postgres on port 5434.
 
 ## Objective
 
@@ -26,18 +26,18 @@ a global JWT guard with public-route opt-out. Contract: [`Docs/api/auth.md`](../
 
 ## Outcome
 
-The walking skeleton is implemented and verified locally. A user can register, log
-in, reload without losing the session, and log out. Access tokens stay in memory;
-opaque refresh tokens live in an httpOnly cookie, are stored hashed, rotate on every
-refresh, and revoke all of the user's active sessions on reuse. The web app has
-styled login, register, and dashboard pages behind an `AuthGate`.
+The walking skeleton is implemented and verified locally and in CI. A user can
+register, log in, reload without losing the session, and log out. Access tokens stay
+in memory; opaque refresh tokens live in an httpOnly cookie, are stored hashed,
+rotate on every refresh, and revoke all of the user's active sessions on reuse. The
+web app has styled login, register, and dashboard pages behind an `AuthGate`.
 
 What did not go to plan:
 
-- The branch was not pushed or opened as a PR during the implementation pass, so CI
-  had not run when this report was written.
+- The branch was pushed and opened as PR #2 only after the implementation pass, so
+  the first complete CI run happened near the end of the sprint.
 - Local e2e could not run because Docker Desktop was unavailable and no PostgreSQL
-  was listening on `localhost:5433`.
+  was listening on `localhost:5433`; CI's PostgreSQL service covered it instead.
 - `next build` initially failed on Next.js 16.4.0 with `SecurityFatalError`. The app
   was upgraded to 16.5.0, after which the build passed.
 
@@ -124,12 +124,14 @@ What did not go to plan:
 ## Commit history
 
 The branch is based on `405d56c` (`docs: add sprint 0 report and documentation
-index`). The feature work is one commit; this report is added by the follow-up docs
+index`). Sprint 1 was delivered as one feature commit, one docs commit, and the merge
 commit.
 
-| Commit    | Date       | Message                                           |
-| --------- | ---------- | ------------------------------------------------- |
-| `67cc758` | 2026-12-04 | `feat: implement authentication walking skeleton` |
+| Commit    | Date       | Message                                             |
+| --------- | ---------- | --------------------------------------------------- |
+| `67cc758` | 2026-12-04 | `feat: implement authentication walking skeleton`   |
+| `b8b97d3` | 2026-12-04 | `docs: add sprint 1 report and align auth contract` |
+| `dc88a12` | 2026-12-04 | Merge pull request #2 from `sprint-1`               |
 
 ## Decisions
 
@@ -147,21 +149,22 @@ Full rationale lives in [`Decisions.md`](../../Decisions.md).
 
 ## Verification
 
-Environment: Windows, Node 24, pnpm 10.32.1, local branch `sprint-1` before the docs
-commit. Docker Desktop was not running, so the dev PostgreSQL container was
-unavailable.
+Environment: Windows, Node 24, pnpm 10.32.1, local branch `sprint-1`, plus GitHub
+Actions on PR #2. Docker Desktop was not running locally, so the dev PostgreSQL
+container was unavailable.
 
-| Check            | Command                      | Result                                                                     |
-| ---------------- | ---------------------------- | -------------------------------------------------------------------------- |
-| Typecheck        | `pnpm typecheck`             | Pass — API `tsc --noEmit`; web `next typegen && tsc --noEmit`              |
-| Lint             | `pnpm lint`                  | Pass — oxlint 0 warnings / 0 errors; eslint 0 problems                     |
-| Unit tests       | `pnpm test`                  | Pass — API 14/14 (2 suites), web 1/1                                       |
-| API build        | `pnpm --filter api build`    | Pass — `nest build`, exit 0                                                |
-| E2E tests        | `pnpm --filter api test:e2e` | Not run — Docker daemon unavailable; nothing listening on `localhost:5433` |
-| Production build | `pnpm --filter web build`    | Pass — exit 0 on Next.js 16.5.0; all routes prerendered                    |
+| Check            | Command                          | Result                                                               |
+| ---------------- | -------------------------------- | -------------------------------------------------------------------- |
+| Typecheck        | `pnpm typecheck`                 | Pass — API `tsc --noEmit`; web `next typegen && tsc --noEmit`        |
+| Lint             | `pnpm lint`                      | Pass — oxlint 0 warnings / 0 errors; eslint 0 problems               |
+| Unit tests       | `pnpm test`                      | Pass — API 14/14 (2 suites), web 1/1                                 |
+| API build        | `pnpm --filter api build`        | Pass — `nest build`, exit 0                                          |
+| E2E tests        | `pnpm --filter api test:e2e`     | Not run locally — Docker daemon unavailable; passed in CI            |
+| Production build | `pnpm --filter web build`        | Pass — exit 0 on Next.js 16.5.0; all routes prerendered              |
+| CI               | GitHub Actions run `47242674724` | Pass — lint, typecheck, unit tests, and e2e against Postgres on 5434 |
 
-CI defines the same checks plus e2e against Postgres on port 5434, but CI has not run
-on this branch. Do not treat the CI definition as evidence that e2e passes.
+CI run `47242674724` completed successfully on 4 Dec 2026. The CI e2e suite covers
+the health/root routes, not the full auth flow; see the first gap below.
 
 ## Documentation produced
 
@@ -181,8 +184,8 @@ on this branch. Do not treat the CI definition as evidence that e2e passes.
 2. **Gap — no single-flight test.** The client deduplicates refreshes with one shared
    promise, but no test fires concurrent `401`s. Add a web unit test that mocks two
    failing requests and asserts one refresh call.
-3. **Gap — PR and CI pending.** The code is committed on `sprint-1` but not merged or
-   CI-verified. Push it and open the PR.
+3. **Resolved — PR #2 and CI.** Merged as `dc88a12` after CI run `47242674724`
+   passed. No action remains here.
 4. **Risk — `SameSite=Strict`.** External top-level navigation to a join link will not
    send the refresh cookie on the first request (`Decisions.md` #5 is still open). The
    join page must tolerate an unauthenticated first paint or the cookie policy must
@@ -201,7 +204,6 @@ on this branch. Do not treat the CI definition as evidence that e2e passes.
 
 Committed scope for the next sprint:
 
-- Commit, push, open the PR, and get CI green (including e2e on port 5434).
 - Add the auth e2e suite (register, login, refresh rotation, reuse revocation, logout).
 - Add the concurrent-`401` single-flight test.
 - Configure auth throttling (Sprint 2 scope per `Decisions.md` #8).
@@ -225,8 +227,8 @@ Optional follow-ups:
 | Logout clears the cookie and returns `204`                | Yes         | Partial — revocation tested; cookie/`204` untested             |
 | Unauthenticated `(app)` routes redirect to `/login`       | Yes         | Yes — `AuthGate`; no automated test                            |
 | Auth pages and responsive design                          | Yes         | Yes — local build and review                                   |
-| API e2e suite green                                       | Defined     | No — not run locally; CI not run                               |
-| Branch merged to `main`                                   | No          | No — pending                                                   |
+| API e2e suite green                                       | Yes         | Yes — CI run `47242674724` (health/root only)                  |
+| Branch merged to `main`                                   | Yes         | Yes — PR #2, `dc88a12`                                         |
 
 ## References
 

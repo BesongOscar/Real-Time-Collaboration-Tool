@@ -4,10 +4,10 @@ Sprint reports record what each sprint delivered, how it was verified, and what 
 
 ## Index
 
-| Sprint | Theme                  | Status                      | Report                       |
-| ------ | ---------------------- | --------------------------- | ---------------------------- |
-| 0      | Foundation and tooling | Completed                   | [`sprint-0.md`](sprint-0.md) |
-| 1      | Authentication         | In progress (code complete) | [`sprint-1.md`](sprint-1.md) |
+| Sprint | Theme                  | Status    | Report                       |
+| ------ | ---------------------- | --------- | ---------------------------- |
+| 0      | Foundation and tooling | Completed | [`sprint-0.md`](sprint-0.md) |
+| 1      | Authentication         | Completed | [`sprint-1.md`](sprint-1.md) |
 
 ## Process
 
@@ -19,7 +19,7 @@ Sprint reports record what each sprint delivered, how it was verified, and what 
 6. Update the index table when a report is added or its status changes.
 7. Update the report if a later sprint invalidates something it claims.
 
-In-progress sprints are not documented in detail. The index carries a one-line status until the sprint closes. Sprint 1 is the exception: its report was written ahead of the merge so the branch is ready to commit; flip its status to **Completed** and add the PR/merge details once CI is green and the PR merges.
+In-progress sprints are not documented in detail. The index carries a one-line status until the sprint closes.
 
 ## Status values
 

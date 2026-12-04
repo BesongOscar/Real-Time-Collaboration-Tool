@@ -214,7 +214,7 @@ Sprint 1 is the authentication sprint. Planned carryover from Sprint 0:
 - Add the web auth store (in-memory access token), Axios instance, silent refresh on load, and single-flight 401 retry.
 - Keep the API e2e suite green against the test PostgreSQL service.
 
-Sprint 1 is documented in [`sprint-1.md`](sprint-1.md) (pre-merge close-out draft; see [`Docs/Sprints/README.md`](README.md)).
+Sprint 1 is documented in [`sprint-1.md`](sprint-1.md) (completed report; see [`Docs/Sprints/README.md`](README.md)).
 
 ## Exit criteria
 
