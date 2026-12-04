@@ -192,8 +192,8 @@ The CI workflow is the authoritative gate and runs the e2e suite with a PostgreS
 
 1. **Schema doc drift.** `schema.prisma` contains `Task.dueDate`, `Message.replyToId` / `replies`, and `Notification.metadata`, but `Docs/Database/schema.md` says those fields do not exist. Reconcile the document and the schema before Sprint 2 adds task or message features.
 2. **Path and casing inconsistencies.** `schema.md` says it lives at `docs/database/schema.md`, but the actual path is `Docs/Database/schema.md`. The repo mixes `Docs/api` (lowercase) and `Docs/Database` (capitalized). Standardize casing.
-3. **Contract vs implementation.** `Docs/api/auth.md` uses a `/api/v1` base and requires CORS, cookie parsing, and env validation. None of those exist in Sprint 0; they are Sprint 1 work.
-4. **Register body naming.** `Docs/api/auth.md` specifies `{ email, name, password }` and returns a `name` field, but the database model and the Sprint 1 DTO use `username`. Decide whether `name` is a display name that needs its own column or a typo in the contract, then align all three.
+3. **Contract vs implementation.** `Docs/api/auth.md` uses a `/api/v1` base and requires CORS, cookie parsing, and env validation. None of those exist in Sprint 0; they are Sprint 1 work. **Resolved in Sprint 1** — see [`sprint-1.md`](sprint-1.md).
+4. **Register body naming.** `Docs/api/auth.md` specifies `{ email, name, password }` and returns a `name` field, but the database model and the Sprint 1 DTO use `username`. Decide whether `name` is a display name that needs its own column or a typo in the contract, then align all three. **Resolved in Sprint 1** — the contract now uses `username`.
 5. **Open decision #5.** The `SameSite` policy for invite-link navigation is still unresolved. Decide before invite links ship.
 6. **E2E not locally verified.** Docker was not running during this documentation pass. Start Docker Desktop and run `pnpm --filter api test:e2e` to confirm.
 7. **CI has no build step.** Lint, typecheck, unit, and e2e run, but a production build regression would not be caught. Add `pnpm build` to CI.
@@ -214,7 +214,7 @@ Sprint 1 is the authentication sprint. Planned carryover from Sprint 0:
 - Add the web auth store (in-memory access token), Axios instance, silent refresh on load, and single-flight 401 retry.
 - Keep the API e2e suite green against the test PostgreSQL service.
 
-Sprint 1 documentation is intentionally deferred until the sprint closes (see [`Docs/Sprints/README.md`](README.md)).
+Sprint 1 is documented in [`sprint-1.md`](sprint-1.md) (pre-merge close-out draft; see [`Docs/Sprints/README.md`](README.md)).
 
 ## Exit criteria
 

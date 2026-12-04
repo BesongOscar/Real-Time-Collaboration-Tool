@@ -2,7 +2,7 @@
 
 A real-time collaboration platform for small teams: shared workspaces, messaging, tasks, notifications, and file sharing.
 
-**Status:** Sprint 0 (foundation) is complete and merged. Sprint 1 (authentication) is in progress.
+**Status:** Sprint 0 (foundation) is complete and merged. Sprint 1 (authentication) is code complete and verified locally; the branch is awaiting commit, CI, and merge.
 
 ## Stack
 
@@ -97,4 +97,4 @@ App-specific scripts live in `apps/api/package.json` and `apps/web/package.json`
 
 - The API and web app run on different ports (`4000` and `3000`).
 - PostgreSQL runs on `5433`/`5434` because native PostgreSQL may already occupy `5432`.
-- Sprint 1 is not yet documented in detail; see [`Docs/Sprints/README.md`](Docs/Sprints/README.md) for the status.
+- Sprint 1 is implemented and verified locally; its pre-merge report is [`Docs/Sprints/sprint-1.md`](Docs/Sprints/sprint-1.md). CI and the PR are still pending.

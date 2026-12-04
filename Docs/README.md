@@ -29,6 +29,7 @@ Docs/
     README.md          # sprint index and process
     TEMPLATE.md        # reusable sprint report template
     sprint-0.md        # completed sprint report
+    sprint-1.md        # pre-merge close-out report
   Database/
     schema.md          # database design and rules
   api/
