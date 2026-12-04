@@ -18,12 +18,14 @@ export interface ApiErrorResponse {
 }
 
 interface ValidationErrorBody {
+  code?: unknown;
   message?: string | string[];
   details?: unknown;
 }
 
 @Catch()
 export class GlobalHttpExceptionFilter implements ExceptionFilter {
+  //
   private readonly logger = new Logger(GlobalHttpExceptionFilter.name);
 
   catch(exception: unknown, host: ArgumentsHost) {
@@ -35,6 +37,7 @@ export class GlobalHttpExceptionFilter implements ExceptionFilter {
     let code = 'INTERNAL_SERVER_ERROR';
     let message = 'Internal server error';
     let details: unknown = undefined;
+    let explicitCode: string | undefined;
 
     if (exception instanceof HttpException) {
       status = exception.getStatus();
@@ -53,9 +56,10 @@ export class GlobalHttpExceptionFilter implements ExceptionFilter {
         if (body.details !== undefined) {
           details = body.details;
         }
+        if (typeof body.code === 'string') explicitCode = body.code;
       }
 
-      code = this.getErrorCode(status, code);
+      code = explicitCode ?? this.getErrorCode(status, code);
     } else {
       this.logger.error(
         `Unhandled exception on ${request.method} ${request.url}`,
