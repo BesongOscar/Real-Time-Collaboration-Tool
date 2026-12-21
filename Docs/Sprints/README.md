@@ -8,6 +8,7 @@ Sprint reports record what each sprint delivered, how it was verified, and what 
 | ------ | ---------------------- | --------- | ---------------------------- |
 | 0      | Foundation and tooling | Completed | [`sprint-0.md`](sprint-0.md) |
 | 1      | Authentication         | Completed | [`sprint-1.md`](sprint-1.md) |
+| 2      | Workspaces & membership | Completed (local) | [`sprint-2.md`](sprint-2.md) |
 
 ## Process
 
