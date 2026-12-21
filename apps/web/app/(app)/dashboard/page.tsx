@@ -1,102 +1,86 @@
-"use client";
+'use client';
 
-import { useAuthStore } from "@/lib/auth-store";
-
-const cardClassName =
-  "rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-950";
-const labelClassName =
-  "text-xs font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-500";
-const valueClassName =
-  "mt-1 text-sm font-medium text-zinc-900 dark:text-zinc-100";
+import Link from 'next/link';
+import { useEffect, useState } from 'react';
+import { CreateWorkspaceDialog } from '@/components/workspace/create-workspace-dialog';
+import { RoleBadge } from '@/components/workspace/role-badge';
+import { useAuthStore } from '@/lib/auth-store';
+import { useWorkspaceStore } from '@/lib/workspace-store';
 
 export default function DashboardPage() {
   const user = useAuthStore((state) => state.user);
+  const { workspaces, status, load } = useWorkspaceStore();
+  const [createOpen, setCreateOpen] = useState(false);
 
-  const initials = (user?.username ?? "?").slice(0, 2).toUpperCase();
+  useEffect(() => {
+    // This useEffect hook is used to load the workspaces when the component mounts. It calls the load function from the workspace store, which is responsible for fetching and populating the list of workspaces. The empty dependency array [] ensures that this effect runs only once when the component is first rendered.
+    void load();
+  }, [load]);
 
   return (
     <div className="mx-auto w-full max-w-5xl px-6 py-10">
-      <div className="flex flex-col items-start gap-3">
-        <span className="rounded-full border border-zinc-300 px-3 py-1 text-xs font-medium text-zinc-600 dark:border-zinc-700 dark:text-zinc-400">
-          Sprint 1 · Auth walking skeleton
-        </span>
-        <h1 className="text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
-          Welcome back, {user?.username ?? "there"}
-        </h1>
-        <p className="max-w-xl text-sm leading-6 text-zinc-600 dark:text-zinc-400">
-          You are signed in. Your session was restored from the refresh cookie,
-          so a full page reload keeps you logged in.
-        </p>
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <span className="rounded-full border border-zinc-300 px-3 py-1 text-xs font-medium text-zinc-600 dark:border-zinc-700 dark:text-zinc-400">
+            Sprint 2 - Workspaces
+          </span>
+          <h1 className="mt-3 text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
+            Welcome back, {user?.username ?? 'there'}
+          </h1>
+          <p className="mt-2 max-w-xl text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+            Create a workspace, invite teammates, and manage roles.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setCreateOpen(true)}
+          className="rounded-lg bg-black px-4 py-2.5 text-sm font-medium text-white dark:bg-white dark:text-black"
+        >
+          Create workspace
+        </button>
       </div>
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <section className={cardClassName}>
-          <p className={labelClassName}>Account</p>
-          <div className="mt-4 flex items-center gap-3">
-            <span className="grid h-11 w-11 place-items-center rounded-full bg-zinc-200 text-sm font-semibold text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">
-              {initials}
-            </span>
-            <div className="min-w-0">
-              <p className="truncate text-sm font-semibold text-zinc-900 dark:text-zinc-50">
-                {user?.username ?? "Unknown user"}
-              </p>
-              <p className="truncate text-sm text-zinc-500 dark:text-zinc-400">
-                {user?.email ?? "No email on file"}
-              </p>
-            </div>
+      <div className="mt-8">
+        {status === 'loading' ? (
+          <p className="text-sm text-zinc-500">Loading workspaces...</p>
+        ) : null}
+        {status !== 'loading' && workspaces.length === 0 ? (
+          <div className="rounded-2xl border border-dashed border-zinc-300 bg-white p-10 text-center dark:border-zinc-700 dark:bg-zinc-950">
+            <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">
+              No workspaces yet
+            </h2>
+            <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+              Create your first workspace to start collaborating.
+            </p>
           </div>
-          <p className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-            Signed in
-          </p>
-        </section>
-
-        <section className={cardClassName}>
-          <p className={labelClassName}>Session</p>
-          <dl className="mt-4 space-y-3">
-            <div className="flex items-start justify-between gap-3">
-              <dt className="text-sm text-zinc-500 dark:text-zinc-400">
-                Access token
-              </dt>
-              <dd className={valueClassName}>In memory · 30 min</dd>
-            </div>
-            <div className="flex items-start justify-between gap-3">
-              <dt className="text-sm text-zinc-500 dark:text-zinc-400">
-                Refresh token
-              </dt>
-              <dd className={valueClassName}>httpOnly cookie · 14 days</dd>
-            </div>
-            <div className="flex items-start justify-between gap-3">
-              <dt className="text-sm text-zinc-500 dark:text-zinc-400">
-                Refresh endpoint
-              </dt>
-              <dd className={`${valueClassName} font-mono text-xs`}>
-                POST /auth/refresh
-              </dd>
-            </div>
-          </dl>
-        </section>
-
-        <section className={`${cardClassName} sm:col-span-2 lg:col-span-1`}>
-          <p className={labelClassName}>Session restore</p>
-          <p className="mt-4 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
-            Reload the page and the app silently calls the refresh endpoint once
-            to rebuild your in-memory access token.
-          </p>
-          <button
-            type="button"
-            onClick={() => window.location.reload()}
-            className="mt-4 rounded-lg border border-zinc-300 px-3.5 py-2 text-sm font-medium text-zinc-900 transition hover:border-black dark:border-zinc-700 dark:text-zinc-50 dark:hover:border-zinc-300"
-          >
-            Reload to test restore
-          </button>
-        </section>
+        ) : null}
+        <div className="grid gap-4 sm:grid-cols-2">
+          {workspaces.map((workspace) => (
+            <Link
+              key={workspace.id}
+              href={`/workspaces/${workspace.id}`}
+              className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm transition hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-zinc-600"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">
+                    {workspace.name}
+                  </h2>
+                  <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+                    {workspace.description || 'No description'}
+                  </p>
+                </div>
+                <RoleBadge role={workspace.role} />
+              </div>
+              <p className="mt-4 text-xs text-zinc-500">
+                {workspace.memberCount} member{workspace.memberCount === 1 ? '' : 's'}
+              </p>
+            </Link>
+          ))}
+        </div>
       </div>
 
-      <p className="mt-10 text-sm text-zinc-500 dark:text-zinc-500">
-        Workspaces, messages, tasks, and notifications arrive in the next
-        sprints.
-      </p>
+      <CreateWorkspaceDialog open={createOpen} onClose={() => setCreateOpen(false)} />
     </div>
   );
 }
