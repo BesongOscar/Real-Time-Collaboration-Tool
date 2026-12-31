@@ -25,6 +25,9 @@ Secure (production only); Domain=<COOKIE_DOMAIN> (production only); Max-Age=1209
 mapped from Prisma `P2002` on a race.
 `400 VALIDATION_ERROR` — `details` lists the offending field(s).
 
+Throttling (active): login/register 5/min, refresh 30/min, invite-join 5/min per IP.
+`429 RATE_LIMITED` is returned when a limit is exceeded.
+
 ## POST /auth/login
 
 Body: `{ email, password }`

@@ -9,6 +9,7 @@ This directory holds the cross-cutting documentation for the Real-Time Collabora
 | [`Sprints/`](Sprints/README.md)            | Sprint reports, status, and the documentation process              |
 | [`Database/schema.md`](Database/schema.md) | Data model, relationships, delete rules, indexes, and DB backstops |
 | [`api/auth.md`](api/auth.md)               | Authentication API contract and client session rules               |
+| [`api/workspaces.md`](api/workspaces.md)   | Workspaces/membership API contract (Sprint 2)                      |
 | [`../Decisions.md`](../Decisions.md)       | Durable architectural and product decisions with rationale         |
 
 ## Conventions

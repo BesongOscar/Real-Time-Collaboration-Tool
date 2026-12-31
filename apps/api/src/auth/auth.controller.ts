@@ -16,6 +16,9 @@ import { AuthService } from './auth.service';
 import { Public } from './decorators/public.decorator';
 import { LoginDto } from './dto/login.dto';
 import { RegisterDto } from './dto/register.dto';
+import { Throttle } from '@nestjs/throttler';
+import { AUTH_THROTTLE } from '../common/throttling.constants';
+
 
 @Controller('auth')
 export class AuthController {
@@ -25,6 +28,7 @@ export class AuthController {
   ) {}
 
   @Public()
+  @Throttle(AUTH_THROTTLE.register)
   @Post('register')
   async register(
     @Body() dto: RegisterDto,
@@ -40,6 +44,7 @@ export class AuthController {
   }
 
   @Public()
+  @Throttle(AUTH_THROTTLE.login)
   @Post('login')
   @HttpCode(HttpStatus.OK)
   async login(
@@ -56,6 +61,7 @@ export class AuthController {
   }
 
   @Public()
+  @Throttle(AUTH_THROTTLE.refresh)
   @Post('refresh')
   @HttpCode(HttpStatus.OK)
   async refresh(
