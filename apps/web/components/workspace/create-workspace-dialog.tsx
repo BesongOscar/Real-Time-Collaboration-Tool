@@ -39,29 +39,48 @@ export function CreateWorkspaceDialog({ open, onClose }: { open: boolean; onClos
   }
 
   return (
-    <div>
-      <div>
-        <h2>Create Workspace</h2>
-        <p>You will become the workspace owner</p>
-        {error && <p>{error}</p>}
-        <form onSubmit={submit}>
-          <label>
-            <span>Name</span>
+    <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 px-4">
+      <div className="w-full max-w-md rounded-2xl border border-zinc-200 bg-white p-6 shadow-lg dark:border-zinc-800 dark:bg-zinc-950">
+        <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">Create Workspace</h2>
+        <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400 ">
+          You will become the workspace owner
+        </p>
+        {error ? (
+          <p
+            role="alert"
+            className="mt-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-950/40 dark:text-red-300"
+          >
+            {error}
+          </p>
+        ) : null}
+        <form onSubmit={submit} className="mt-5 space-y-4">
+          <label className="block space-y-1.5">
+            <span className="text-sm font-mediu text-zinc-900 dark:text-zinc-200">Name</span>
             <input required maxLength={80} value={name} onChange={(e) => setName(e.target.value)} />
           </label>
-          <label>
-            <span>Description</span>
+          <label className="block space-y-1.5">
+            <span className="text-sm font-medium text-zinc-900 dark:text-zinc-200">
+              Description
+            </span>
             <textarea
               maxLength={500}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
             />
           </label>
-          <div>
-            <button type="button" onClick={onClose}>
+          <div className="flex justify-end gap-3">
+            <button
+              type="button"
+              onClick={onClose}
+              className="rounded-lg px-4 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-900"
+            >
               Cancel
             </button>
-            <button type="submit" disabled={submitting}>
+            <button
+              type="submit"
+              disabled={submitting}
+              className="rounded-lg bg-black px-4 py-4 text-sm font-medium text-white disabled:opacity-60 dark:text-black dark:bg-white"
+            >
               {submitting ? 'creating...' : 'Create Workspace'}
             </button>
           </div>

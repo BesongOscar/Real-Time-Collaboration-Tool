@@ -47,7 +47,7 @@ export default function MembersPage() {
   }
 
   async function onRemove(userId: string) {
-    //
+    // This function is responsible for removing a member from the workspace. It takes the userId of the member to be removed as a parameter. It calls the removeMember function from the workspace API to perform the removal. If successful, it updates the members state by filtering out the removed member. If an error occurs during this process, it catches the error and sets an appropriate error message in the state.
     try {
       await removeMember(workspaceId, userId);
       setMembers((prev) => prev.filter((m) => m.userId !== userId));
